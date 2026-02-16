@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pretty's STEM Project - Cyber Security</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: #1e293b;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #38bdf8;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+img {
+    max-width: 250px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #38bdf8;
+    border: none;
+    border-radius: 5px;
+    color: black;
+}
+
+input {
+    padding: 8px;
+    width: 250px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    width: 300px;
+}
+
+.safe { color: #22c55e; }
+.warning { color: #facc15; }
+.danger { color: #ef4444; }
+
+footer {
+    background: #1e293b;
+    padding: 15px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Pretty's STEM Project</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#checker">Device Safety</a>
+        <a href="#login">Login</a>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+    <h2>Welcome to My Cyber Security Project</h2>
+    <p>This project helps users understand how safe their device is.</p>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <h2>About My Project</h2>
+    <p>
+        My STEM project focuses on Cyber Security. 
+        It educates users about online threats and 
+        provides tools to check device safety.
+    </p>
+
+    <ul style="list-style:none;">
+        <li>✔ Use strong passwords</li>
+        <li>✔ Keep software updated</li>
+        <li>✔ Avoid suspicious links</li>
+        <li>✔ Enable privacy settings</li>
+    </ul>
+</section>
+
+<!-- Device Safety Checker -->
+<section id="checker">
+    <h2>Check Your Device Safety</h2>
+    <button onclick="runSecurityCheck()">Check My Device</button>
+    <div id="results"></div>
+</section>
+
+<!-- Login Section -->
+<section id="login">
+    <div class="card">
+        <h2>Login</h2>
+
+        <label>Email:</label><br>
+        <input type="email" required><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password" onkeyup="checkPasswordStrength()" required>
+        <p id="strength"></p>
+
+        <button>Login</button>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Pretty's STEM Project | Cyber Security</p>
+</footer>
+
+<script>
+function runSecurityCheck() {
+    let score = 0;
+    let results = document.getElementById("results");
+    results.innerHTML = "";
+
+    // HTTPS
+    if (location.protocol === "https:") {
+        results.innerHTML += "<p class='safe'>✔ Secure HTTPS Connection</p>";
+        score += 25;
+    } else {
+        results.innerHTML += "<p class='danger'>✖ Not using HTTPS</p>";
+    }
+
+    // Cookies
+    if (navigator.cookieEnabled) {
+        results.innerHTML += "<p class='safe'>✔ Cookies Enabled</p>";
+        score += 15;
+    } else {
+        results.innerHTML += "<p class='warning'>⚠ Cookies Disabled</p>";
+    }
+
+    // Do Not Track
+    if (navigator.doNotTrack == "1") {
+        results.innerHTML += "<p class='safe'>✔ Do Not Track Enabled</p>";
+        score += 10;
+    } else {
+        results.innerHTML += "<p class='warning'>⚠ Do Not Track Disabled</p>";
+    }
+
+    // Local Storage
+    if (typeof(Storage) !== "undefined") {
+        results.innerHTML += "<p class='safe'>✔ Local Storage Supported</p>";
+        score += 10;
+    }
+
+    // Browser Info
+    results.innerHTML += "<p><strong>Browser:</strong> " + navigator.userAgent + "</p>";
+
+    results.innerHTML += "<h3>Your Safety Score: " + score + "/60</h3>";
+
+    if (score >= 45) {
+        results.innerHTML += "<h3 class='safe'>Your Device Appears Safe</h3>";
+    } else if (score >= 25) {
+        results.innerHTML += "<h3 class='warning'>Moderate Security Level</h3>";
+    } else {
+        results.innerHTML += "<h3 class='danger'>High Risk - Improve Settings</h3>";
+    }
+}
+
+function checkPasswordStrength() {
+    let password = document.getElementById("password").value;
+    let strengthText = document.getElementById("strength");
+
+    if (password.length < 6) {
+        strengthText.innerHTML = "Weak Password";
+        strengthText.className = "danger";
+    } 
+    else if (password.match(/[A-Z]/) && password.match(/[0-9]/) && password.length >= 8) {
+        strengthText.innerHTML = "Strong Password";
+        strengthText.className = "safe";
+    } 
+    else {
+        strengthText.innerHTML = "Medium Strength Password";
+        strengthText.className = "warning";
+    }
+}
+</script>
+
+</body>
+</html>
